@@ -152,6 +152,7 @@ export class AdminDashboardComponent implements OnInit {
   title="دليل الخبراء"
   subtitle="استعراض ملفات الخبراء الزراعيين وتخصصاتهم ومدى توفرهم وعدد الطلبات المسندة إليهم."
 />
+    <div class="page">
       <!-- Experts en attente de validation -->
       <div class="card" style="margin-bottom:1rem">
         <h3>طلبات تسجيل الخبراء</h3>

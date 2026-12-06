@@ -10,10 +10,11 @@ import { Affectation } from '../../core/models/diagnostic.model';
 import { ToastService } from '../../core/services/toast.service';
 import { UI } from '../../shared/components/ui.components';
 import { ArDatePipe } from '../../shared/pipes/format.pipes';
+import { NotifMessagePipe } from '../../shared/pipes/notif-message.pipe';
 
 @Component({
   selector: 'app-expert-dashboard',
-  imports: [RouterLink, ArDatePipe, ...UI],
+  imports: [RouterLink, ArDatePipe, NotifMessagePipe, ...UI],
   template: `
     <div class="page">
       <app-page-header [title]="'مرحباً، ' + (profil()?.prenom ?? '')" subtitle="نظرة على نشاطك كخبير فلاحي." />
@@ -31,7 +32,7 @@ import { ArDatePipe } from '../../shared/pipes/format.pipes';
             <div class="row-between" style="margin-bottom:.5rem"><h3>آخر الإشعارات</h3><a routerLink="../notifications" class="small">الكل</a></div>
             @if (!notifs().length) { <p class="muted small">لا توجد إشعارات.</p> }
             @for (n of notifs(); track n.idNotification) {
-              <div style="padding:.65rem 0;border-top:1px solid #edf3ee" [style.font-weight]="n.lue ? 400 : 700">{{ n.message }}
+              <div style="padding:.65rem 0;border-top:1px solid #edf3ee" [style.font-weight]="n.lue ? 400 : 700">{{ n.message | notifMessage }}
                 <div class="small muted">{{ n.dateEnvoi | arDate: 'datetime' }}</div></div>
             }
           </div>

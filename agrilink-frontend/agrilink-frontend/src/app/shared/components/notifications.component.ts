@@ -4,13 +4,14 @@ import { messageErreur } from '../../core/services/api-error';
 import { NotificationService } from '../../core/services/notification.service';
 import { ToastService } from '../../core/services/toast.service';
 import { ArDatePipe } from '../pipes/format.pipes';
+import { NotifMessagePipe } from '../pipes/notif-message.pipe';
 import { NOTIF_LABELS } from '../util/labels';
 import { UI } from './ui.components';
 
 /** Page des notifications (commune aux trois espaces) — endpoints réels /api/notifications. */
 @Component({
   selector: 'app-notifications',
-  imports: [ArDatePipe, ...UI],
+  imports: [ArDatePipe, NotifMessagePipe, ...UI],
   template: `
     <div class="page" style="max-width:760px">
       <app-page-header title="الإشعارات" subtitle="تابع آخر مستجدات نشاطك على المنصة.">
@@ -27,7 +28,7 @@ import { UI } from './ui.components';
               <span class="dot" [class.on]="!n.lue" aria-hidden="true"></span>
               <div style="flex:1;min-width:0">
                 <div class="row small"><span class="badge tone-info">{{ label(n) }}</span><span class="muted">{{ n.dateEnvoi | arDate: 'datetime' }}</span></div>
-                <p style="margin-top:.25rem">{{ n.message }}</p>
+                <p style="margin-top:.25rem">{{ n.message | notifMessage }}</p>
               </div>
               @if (!n.lue) { <button class="btn btn-outline btn-sm" (click)="read(n)">مقروء</button> }
             </div>

@@ -8,10 +8,11 @@ import { DemandeService } from '../../core/services/demande.service';
 import { NotificationService } from '../../core/services/notification.service';
 import { UI } from '../../shared/components/ui.components';
 import { ArDatePipe, RefDemandePipe } from '../../shared/pipes/format.pipes';
+import { NotifMessagePipe } from '../../shared/pipes/notif-message.pipe';
 
 @Component({
   selector: 'app-farmer-dashboard',
-  imports: [RouterLink, ArDatePipe, RefDemandePipe, ...UI],
+  imports: [RouterLink, ArDatePipe, RefDemandePipe, NotifMessagePipe, ...UI],
   template: `
     <div class="page">
       <app-page-header [title]="'مرحباً، ' + auth.session()?.prenom" subtitle="إليك ملخص طلبات الاستشارة الخاصة باستغلاليتك.">
@@ -52,7 +53,7 @@ import { ArDatePipe, RefDemandePipe } from '../../shared/pipes/format.pipes';
               <div class="row-between"><h3>آخر الإشعارات</h3><a routerLink="../notifications" class="small">الكل</a></div>
               @if (!notifs().length) { <p class="muted small" style="margin-top:.6rem">لا توجد إشعارات.</p> }
               @for (n of notifs(); track n.idNotification) {
-                <div class="n" [class.unread]="!n.lue">{{ n.message }}<div class="small muted">{{ n.dateEnvoi | arDate }}</div></div>
+                <div class="n" [class.unread]="!n.lue">{{ n.message | notifMessage }}<div class="small muted">{{ n.dateEnvoi | arDate }}</div></div>
               }
             </div>
           </div>
