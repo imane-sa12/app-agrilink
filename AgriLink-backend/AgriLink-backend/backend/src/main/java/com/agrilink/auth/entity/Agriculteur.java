@@ -28,16 +28,16 @@ public class Agriculteur extends Personne {
 	@Column(name = "mode_localisation", nullable = false)
 	private ModeLocalisation modeLocalisation;
 
-	@Column(name = "region", nullable = false, length = 100)
+	@Column(name = "region", nullable = true, length = 100)
 	private String region;
 
-	@Column(name = "province", nullable = false, length = 100)
+	@Column(name = "province", nullable = true, length = 100)
 	private String province;
 
-	@Column(name = "commune", nullable = false, length = 100)
+	@Column(name = "commune", nullable = true , length = 100)
 	private String commune;
 
-	@Column(name = "douar", nullable = false, length = 100)
+	@Column(name = "douar", nullable = true , length = 100)
 	private String douar;
 
 	@Column(name = "latitude", precision = 10, scale = 7)
