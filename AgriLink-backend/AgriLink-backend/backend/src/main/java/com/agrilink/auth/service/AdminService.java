@@ -73,6 +73,29 @@ public class AdminService {
 		expertRepository.save(expert);
 	}
 
+	// Réexaminer explicitement un expert précédemment refusé.
+	// Seul un administrateur peut appeler cette opération via AdminController.
+	@Transactional
+	public void reexaminerExpertRefuse(Long id, boolean accepter) {
+
+		ExpertAgricole expert = trouverExpert(id);
+
+		if (expert.getStatutValidation() != StatutValidation.REFUSE) {
+			throw new ResponseStatusException(HttpStatus.CONFLICT,
+					"Seul un expert précédemment refusé peut faire l'objet d'un réexamen");
+		}
+
+		if (accepter) {
+			expert.setStatutValidation(StatutValidation.VALIDE);
+			expert.setStatutCompte(StatutCompte.ACTIF);
+		} else {
+			expert.setStatutValidation(StatutValidation.REFUSE);
+			expert.setStatutCompte(StatutCompte.INACTIF);
+		}
+
+		expertRepository.save(expert);
+	}
+
 	// Rechercher un expert par son identifiant
 	private ExpertAgricole trouverExpert(Long id) {
 
