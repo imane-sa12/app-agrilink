@@ -52,6 +52,28 @@ public class AdminController {
                 "Le compte expert a été refusé.");
     }
 
+    // Réexaminer un expert précédemment refusé et accepter son dossier.
+    @PutMapping("/experts/{id}/reexaminer/valider")
+    public ResponseEntity<String> reexaminerEtValiderExpert(
+            @PathVariable Long id) {
+
+        adminService.reexaminerExpertRefuse(id, true);
+
+        return ResponseEntity.ok(
+                "Le dossier de l'expert a été réexaminé et validé. Le compte est maintenant actif.");
+    }
+
+    // Réexaminer un expert précédemment refusé et maintenir le refus.
+    @PutMapping("/experts/{id}/reexaminer/refuser")
+    public ResponseEntity<String> reexaminerEtRefuserExpert(
+            @PathVariable Long id) {
+
+        adminService.reexaminerExpertRefuse(id, false);
+
+        return ResponseEntity.ok(
+                "Le réexamen est terminé : le refus est maintenu et le compte reste inactif.");
+    }
+
     // Désactiver un compte
     @PutMapping("/comptes/{id}/desactiver")
     public ResponseEntity<String> desactiverCompte(
