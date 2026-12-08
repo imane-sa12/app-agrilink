@@ -85,9 +85,11 @@ public class AffectationService {
      */
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void orienterDemande(Long idDemande, AiSpecialiteResponse resultat) {
-
+    	
+    	//Recuperer la demande 
         DemandeConsultation demande = demandeRepository.findById(idDemande).orElse(null);
-
+        
+        //protection contre lee traitement d une demande qui aurait deja change d etat 
         // Idempotence : on n'oriente qu'une demande qui vient d'être soumise.
         if (demande == null || demande.getStatut() != StatutDemande.SUBMITTED) {
             return;
