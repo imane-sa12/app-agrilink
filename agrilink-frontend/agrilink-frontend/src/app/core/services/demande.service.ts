@@ -45,7 +45,7 @@ export class DemandeService {
     fd.append('fichier', fichier);
     return this.http.post<PieceJointe>(`${this.base}/${id}/pieces-jointes`, fd);
   }
-  /** Téléchargement protégé par JWT : on récupère un Blob (pas de simple <img src>). */
+  /** Téléchargement protégé par JWT  */
   telechargerPiece(idDemande: number, idPiece: number): Observable<Blob> {
     return this.http.get(`${this.base}/${idDemande}/pieces-jointes/${idPiece}`, { responseType: 'blob' });
   }

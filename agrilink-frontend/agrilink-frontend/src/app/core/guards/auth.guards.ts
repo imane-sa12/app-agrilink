@@ -3,11 +3,6 @@ import { CanActivateFn, Router } from '@angular/router';
 import { Role } from '../models/auth.model';
 import { AuthService } from '../services/auth.service';
 
-/**
- * Protège une route : utilisateur connecté + rôle attendu (data.role).
- * ATTENTION : ceci n'est qu'un confort de navigation. Le contrôle réel des
- * autorisations reste assuré par le Backend (Spring Security).
- */
 export const roleGuard: CanActivateFn = (route) => {
   const auth = inject(AuthService);
   const router = inject(Router);

@@ -6,11 +6,6 @@ import { AuthService } from '../services/auth.service';
 
 const ROUTES_PUBLIQUES = ['/auth/connexion', '/auth/inscription/'];
 
-/**
- * - Ajoute "Authorization: Bearer <jwt>" aux requêtes vers l'API protégée.
- * - Déconnecte l'utilisateur si le jeton est expiré ou refusé (401).
- *   (Le Backend renvoie 403 pour un jeton invalide : on vérifie donc aussi l'expiration locale.)
- */
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const auth = inject(AuthService);
   const versApi = req.url.startsWith(environment.apiUrl);

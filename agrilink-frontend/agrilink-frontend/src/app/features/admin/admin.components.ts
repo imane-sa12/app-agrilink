@@ -1,5 +1,5 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
-import { forkJoin, of } from 'rxjs';
+import { forkJoin, of, switchMap } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -147,8 +147,8 @@ export class AdminDashboardComponent implements OnInit {
 @Component({
   selector: 'app-admin-experts',
   imports: [FormsModule, ArDatePipe, ...UI],
-  template: `
-    <app-page-header
+  template: ` <div class="page">
+      <app-page-header
   title="دليل الخبراء"
   subtitle="استعراض ملفات الخبراء الزراعيين وتخصصاتهم ومدى توفرهم وعدد الطلبات المسندة إليهم."
 />
@@ -302,8 +302,7 @@ export class AdminDashboardComponent implements OnInit {
           عدد الخبراء المعروضين: {{ filteredExperts().length }}
         </p>
       </div>
-    </div>
-  `,
+    </div>`,
 })
 export class AdminExpertsComponent implements OnInit {
   private svc = inject(AdminService);
@@ -761,6 +760,7 @@ export class AdminUsersComponent implements OnInit {
     this.target.set(null);
   }
 
+
   run(): void {
     const action = this.pending();
     const utilisateur = this.target();
@@ -769,7 +769,28 @@ export class AdminUsersComponent implements OnInit {
 
     this.busy.set(true);
 
-    this.svc[action](utilisateur.idUtilisateur).subscribe({
+    // Cas spécial : réactivation d'un compte
+    const requete$ =
+      action === 'reactiver'
+        ? this.svc.detailsUtilisateur(utilisateur.idUtilisateur).pipe(
+          switchMap((detail) => {
+            // Expert refusé : réexamen et validation
+            if (
+              detail.role === 'EXPERT' &&
+              detail.statutValidation === 'REFUSE'
+            ) {
+              return this.svc.reexaminerEtValider(
+                utilisateur.idUtilisateur
+              );
+            }
+
+            // Autres comptes : réactivation normale
+            return this.svc.reactiver(utilisateur.idUtilisateur);
+          })
+        )
+        : this.svc[action](utilisateur.idUtilisateur);
+
+    requete$.subscribe({
       next: () => {
         this.toast.success('تم تنفيذ العملية بنجاح.');
 
@@ -783,11 +804,13 @@ export class AdminUsersComponent implements OnInit {
         this.toast.error(
           messageErreur(e, {
             404: 'الحساب غير موجود.',
-          }),
+            409: 'لا يمكن تنفيذ العملية بسبب حالة الحساب الحالية.',
+          })
         );
 
         this.busy.set(false);
       },
     });
   }
+
 }

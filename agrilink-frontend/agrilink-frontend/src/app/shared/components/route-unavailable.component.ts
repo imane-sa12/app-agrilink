@@ -2,10 +2,7 @@ import { Component, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { UI } from './ui.components';
 
-/**
- * Page générique « fonctionnalité sans endpoint Backend ».
- * Configurée via route.data : title, subtitle, endpoints[], rules[].
- */
+
 @Component({
   selector: 'app-route-unavailable',
   imports: [...UI],

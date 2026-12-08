@@ -27,7 +27,7 @@ public class Agriculteur extends Personne {
     @Enumerated(EnumType.STRING)
     @Column(name = "mode_localisation", nullable = false)
     private ModeLocalisation modeLocalisation;
-
+    
     // Informations administratives : facultatives selon le mode de localisation
     @Column(name = "region", nullable = true, length = 100)
     private String region;
@@ -40,6 +40,7 @@ public class Agriculteur extends Personne {
 
     @Column(name = "douar", nullable = true, length = 100)
     private String douar;
+    
 
     // Coordonnées géographiques
     @Column(name = "latitude", precision = 10, scale = 7)
@@ -132,7 +133,9 @@ public class Agriculteur extends Personne {
         return precisionLocalisation;
     }
 
-    public void setPrecisionLocalisation(String precisionLocalisation) {
-        this.precisionLocalisation = precisionLocalisation;
-    }
+    
+	public void setPrecisionLocalisation(String precisionLocalisation) {
+		this.precisionLocalisation = precisionLocalisation;
+	}
+
 }

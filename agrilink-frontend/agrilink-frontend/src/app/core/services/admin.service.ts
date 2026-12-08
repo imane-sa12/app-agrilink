@@ -26,6 +26,10 @@ export class AdminService {
   refuserExpert(id: number) { return this.action(`experts/${id}/refuser`); }
   desactiver(id: number) { return this.action(`comptes/${id}/desactiver`); }
   reactiver(id: number) { return this.action(`comptes/${id}/reactiver`); }
+  // Réexaminer un expert précédemment refusé
+  reexaminerEtValider(id: number) {
+    return this.action(`experts/${id}/reexaminer/valider`);
+  }
   suspendre(id: number) { return this.action(`comptes/${id}/suspendre`); }
   leverSuspension(id: number) { return this.action(`comptes/${id}/lever-suspension`); }
 
